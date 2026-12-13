@@ -1,0 +1,46 @@
+import requests
+from bs4 import BeautifulSoup
+import json
+import csv
+
+URL = "http://quotes.toscrape.com/"
+
+response = requests.get(URL)
+soup = BeautifulSoup(response.text, "html.parser")
+
+quotes_data = []
+
+quotes = soup.find_all("div", class_="quote")
+
+for quote in quotes:
+    text = quote.find("span", class_="text").text
+    author = quote.find("small", class_="author").text
+    
+    quotes_data.append({
+        "quote": text,
+        "author": author
+    })
+
+# Simpan ke JSON
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(quotes_data, f, indent=4, ensure_ascii=False)
+
+# Simpan ke CSV
+with open("data.csv", "w", newline='', encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=["quote", "author"])
+    writer.writeheader()
+    writer.writerows(quotes_data)
+
+print("Data berhasil disimpan ke data.json dan data.csv")
+
+requests
+beautifulsoup4
+
+# Web Scraping Project - Dery
+
+Project ini dibuat menggunakan Python untuk mengambil data quotes dari website:
+http://quotes.toscrape.com/
+
+## Cara Menjalankan
+pip install -r requirements.txt
+python scraping.py
